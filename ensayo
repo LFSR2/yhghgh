@@ -1,0 +1,369 @@
+ cout << "=== EJERCICIOS PARA PRACTICAR ===\n";
+   
+
+
+cout << "1. Crea un programa que encuentre la mediana de un array\n";
+
+
+#include <iostream>
+
+// Funcion para ordenar el array
+void ordenarArray(int arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}
+
+int main() {
+    int numeros[5];
+    int n = 5;
+
+    std::cout << "Por favor, ingrese 5 numeros enteros:" << std::endl;
+    for (int i = 0; i < n; ++i) {
+        std::cout << "Numero " << i + 1 << ": ";
+        std::cin >> numeros[i];
+    }
+
+    ordenarArray(numeros, n);
+
+    double mediana;
+    mediana = numeros[n / 2];
+
+    std::cout << "\nEl arreglo ordenado es: ";
+    for (int i = 0; i < n; ++i) {
+        std::cout << numeros[i] << " ";
+    }
+    
+    std::cout << "\nLa mediana es: " << mediana << std::endl;
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    cout << "2. Implementa la búsqueda binaria en un array ordenado\n";
+
+#include <iostream>
+
+// Funcion de busqueda binaria
+int busquedaBinaria(int arr[], int n, int valor) {
+    int izquierda = 0;
+    int derecha = n - 1;
+    
+    while (izquierda <= derecha) {
+        int medio = izquierda + (derecha - izquierda) / 2;
+        
+        if (arr[medio] == valor) {
+            return medio;
+        }
+        
+        if (arr[medio] < valor) {
+            izquierda = medio + 1;
+        } 
+        
+        else {
+            derecha = medio - 1;
+        }
+    }
+    
+    return -1;
+}
+
+int main() {
+    // El array debe estar ordenado
+    int arregloOrdenado[] = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};
+    int n = sizeof(arregloOrdenado) / sizeof(arregloOrdenado[0]);
+    int valorBuscado;
+    
+    std::cout << "El arreglo es: ";
+    for (int i = 0; i < n; ++i) {
+        std::cout << arregloOrdenado[i] << " ";
+    }
+    std::cout << std::endl;
+    
+    std::cout << "Ingrese el numero que desea buscar: ";
+    std::cin >> valorBuscado;
+    
+    int resultado = busquedaBinaria(arregloOrdenado, n, valorBuscado);
+    
+    if (resultado != -1) {
+        std::cout << "El numero " << valorBuscado << " se encuentra en la posicion " << resultado << std::endl;
+    } else {
+        std::cout << "El numero " << valorBuscado << " no se encuentra en el arreglo." << std::endl;
+    }
+    
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+    cout << "3. Desarrolla un programa que calcule la transpuesta de una matriz\n";
+
+#include <iostream>
+
+// Funcion para imprimir una matriz
+void imprimirMatriz(int matriz[][3], int filas, int columnas) {
+    for (int i = 0; i < filas; i++) {
+        for (int j = 0; j < columnas; j++) {
+            std::cout << matriz[i][j] << " ";
+        }
+        std::cout << std::endl;
+    }
+}
+
+int main() {
+    int matriz[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+    int transpuesta[3][3];
+    
+    std::cout << "Matriz original:" << std::endl;
+    imprimirMatriz(matriz, 3, 3);
+
+    // Calcular la transpuesta
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            transpuesta[j][i] = matriz[i][j];
+        }
+    }
+
+    std::cout << "\nMatriz transpuesta:" << std::endl;
+    imprimirMatriz(transpuesta, 3, 3);
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+    cout << "4. Crea un sistema de inventario simple con arrays\n";
+
+#include <iostream>
+#include <string>
+
+int main() {
+    // Arrays para guardar datos
+    const int TAMANO = 3;
+    std::string nombres[TAMANO];
+    int cantidades[TAMANO];
+    double precios[TAMANO];
+
+    std::cout << "Ingresa los datos de los productos:\n";
+    for (int i = 0; i < TAMANO; ++i) {
+        std::cout << "Nombre del producto " << i + 1 << ": ";
+        std::cin >> nombres[i];
+        std::cout << "Cantidad: ";
+        std::cin >> cantidades[i];
+        std::cout << "Precio: ";
+        std::cin >> precios[i];
+    }
+
+    // Mostrar el inventario
+    std::cout << "\nInventario actual:\n";
+    std::cout << "------------------------------------\n";
+    std::cout << "Producto\tCantidad\tPrecio\n";
+    std::cout << "------------------------------------\n";
+    for (int i = 0; i < TAMANO; ++i) {
+        std::cout << nombres[i] << "\t\t" << cantidades[i] << "\t\t$" << precios[i] << "\n";
+    }
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+    cout << "5. Implementa el algoritmo de ordenamiento por selección\n";
+
+#include <iostream>
+
+void imprimirArray(int arr[], int n) {
+    for (int i = 0; i < n; ++i) {
+        std::cout << arr[i] << " ";
+    }
+    std::cout << std::endl;
+}
+
+void ordenamientoSeleccion(int arr[], int n) {
+    for (int i = 0; i < n - 1; ++i) {
+        int indiceMin = i;
+        for (int j = i + 1; j < n; ++j) {
+            if (arr[j] < arr[indiceMin]) {
+                indiceMin = j;
+            }
+        }
+        // Intercambiar elementos
+        int temp = arr[i];
+        arr[i] = arr[indiceMin];
+        arr[indiceMin] = temp;
+    }
+}
+
+int main() {
+    int numeros[] = {64, 25, 12, 22, 11};
+    int n = sizeof(numeros) / sizeof(numeros[0]);
+
+    std::cout << "Array original:\n";
+    imprimirArray(numeros, n);
+
+    ordenamientoSeleccion(numeros, n);
+
+    std::cout << "\nArray ordenado:\n";
+    imprimirArray(numeros, n);
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+    cout << "6. Desarrolla un programa que encuentre elementos duplicados\n";
+
+#include <iostream>
+
+int main() {
+    int arr[] = {1, 2, 5, 4, 3, 5, 1, 6};
+    int n = sizeof(arr) / sizeof(arr[0]);
+
+    std::cout << "Elementos duplicados:\n";
+
+    // Recorrer el array para buscar duplicados
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            if (arr[i] == arr[j]) {
+                std::cout << arr[i] << " es duplicado.\n";
+            }
+        }
+    }
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    cout << "7. Crea un juego de tres en raya usando arrays bidimensionales\n\n";
+
+#include <iostream>
+
+void imprimirTablero(char tablero[][3]) {
+    std::cout << "  1 2 3\n";
+    for (int i = 0; i < 3; ++i) {
+        std::cout << i + 1 << " ";
+        for (int j = 0; j < 3; ++j) {
+            std::cout << tablero[i][j] << " ";
+        }
+        std::cout << "\n";
+    }
+}
+
+bool verificarVictoria(char tablero[][3], char jugador) {
+    // Chequear filas y columnas
+    for (int i = 0; i < 3; ++i) {
+        if (tablero[i][0] == jugador && tablero[i][1] == jugador && tablero[i][2] == jugador) return true;
+        if (tablero[0][i] == jugador && tablero[1][i] == jugador && tablero[2][i] == jugador) return true;
+    }
+    // Chequear diagonales
+    if (tablero[0][0] == jugador && tablero[1][1] == jugador && tablero[2][2] == jugador) return true;
+    if (tablero[0][2] == jugador && tablero[1][1] == jugador && tablero[2][0] == jugador) return true;
+    
+    return false;
+}
+
+int main() {
+    char tablero[3][3] = {{' ', ' ', ' '}, {' ', ' ', ' '}, {' ', ' ', ' '}};
+    int fila, columna;
+    char jugadorActual = 'X';
+    int movimientos = 0;
+
+    std::cout << "Juego de Tres en Raya!\n";
+
+    while (true) {
+        imprimirTablero(tablero);
+        std::cout << "Jugador " << jugadorActual << ", ingresa tu movimiento (fila columna): ";
+        std::cin >> fila >> columna;
+        
+        fila--; // Ajustar a indice de array
+        columna--;
+        
+        if (fila >= 0 && fila < 3 && columna >= 0 && columna < 3 && tablero[fila][columna] == ' ') {
+            tablero[fila][columna] = jugadorActual;
+            movimientos++;
+            
+            if (verificarVictoria(tablero, jugadorActual)) {
+                imprimirTablero(tablero);
+                std::cout << "Jugador " << jugadorActual << " ha ganado!\n";
+                break;
+            }
+            
+            if (movimientos == 9) {
+                imprimirTablero(tablero);
+                std::cout << "Empate!\n";
+                break;
+            }
+            
+            jugadorActual = (jugadorActual == 'X') ? 'O' : 'X';
+        } else {
+            std::cout << "Movimiento invalido. Intenta de nuevo.\n";
+        }
+    }
+
+    return 0;
+}
